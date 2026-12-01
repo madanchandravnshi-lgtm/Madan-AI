@@ -1,147 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Madan AI - Mega Pro Max</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madan Scanner - Free QR Scanner</title>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <style>
-body{font-family:sans-serif;background:#0f172a;color:white;margin:0;padding:10px}
-.top{background:linear-gradient(90deg,#22c55e,#0ea5e9);padding:15px;border-radius:15px;text-align:center}
-.top h1{margin:0;font-size:26px}
-.top p{margin:5px}
-.menu{display:flex;gap:8px;overflow:auto;margin:12px 0}
-.menu button{flex:1;white-space:nowrap;padding:10px;border:none;border-radius:20px;background:#1e293b;color:white;font-weight:bold}
-#box{background:white;color:black;border-radius:15px;padding:12px;height:380px;overflow:auto}
-.me{text-align:right;color:#2563eb;margin:8px 0}
-.ai{background:#e8ffe8;padding:10px;border-radius:12px;margin:8px 0}
-.card{background:#1e293b;padding:12px;border-radius:15px;margin-top:12px}
-input{width:68%;padding:12px;border-radius:10px;border:none}
-.btn{padding:12px;background:#22c55e;border:none;border-radius:10px;font-weight:bold}
-img{max-width:100%;border-radius:12px;margin-top:10px}
-.small{font-size:12px;color:#94a3b8;text-align:center}
+body{font-family:Arial;text-align:center;background:#0f172a;color:white;padding:15px}
+h1{color:#22c55e}
+.box{background:white;color:black;border-radius:15px;padding:15px;margin:15px 0}
+button{background:#22c55e;color:white;border:0;padding:12px 20px;border-radius:10px;font-size:18px;width:100%;margin-top:10px}
+input{width:95%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+#reader{width:100%}
+#result{background:#dcfce7;padding:10px;border-radius:10px;margin-top:10px;word-break:break-all}
 </style>
 </head>
 <body>
-<<div class="top"><img src="IMG-20261201-WA1881.jpg" style="width:90px...
-<h1>MADAN AI - MEGA PRO MAX</h1><h1>मदन कुमार - मेम प्रो मैक्स</h1>
-<img src="IMG-20261201-WA1881.jpg" style="width:90px;height:90px;border-radius:50%;border:3px solid white;margin-top:10px;">
-<img src="IMG-20261201-WA1881.jpg" style="width:90px;height:90px;border-radius:50%;border:3px solid white;margin-top:10px;">
-<h1>MADAN AI - MEGA PRO MAX</h1>
-<p>Chat + Photo + Joke + Game + Calculator + Shayari</p>
-<p>बनाया है - मदन भाई ने 🔥</p>
+
+<h1>📷 Madan Scanner</h1>
+<p>Free QR Scan Karo - Madan Chandravnshi</p>
+
+<div class="box">
+<h2>1. QR SCAN KARO</h2>
+<div id="reader"></div>
+<div id="result">Yaha result aayega...</div>
+<button onclick="startScan()">📷 Camera Se Scan Karo</button>
+<button onclick="stopScan()" style="background:#ef4444">Stop Karo</button>
 </div>
 
-<div class="menu">
-<button onclick="quick('joke')">😂 Joke</button>
-<button onclick="quick('shayari')">❤️ Shayari</button>
-<button onclick="quick('game')">🎮 Game</button>
-<button onclick="quick('time')">⏰ Time</button>
-<button onclick="quick('motiv')">💪 Motivation</button>
+<div class="box">
+<h2>2. QR BANAO</h2>
+<input id="text" placeholder="Apna naam ya link likho... Example: Madan Bhai">
+<button onclick="makeQR()">QR Banao</button>
+<br><br>
+<canvas id="myqr"></canvas>
 </div>
 
-<div id="box"><div class="ai"><b>Madan AI:</b> नमस्ते भाई! मैं Mega Pro Max हूँ। नीचे से कुछ भी पूछो, फोटो भी बनाओ।</div></div><br>
-
-<input id="q" placeholder="यहाँ लिखो भाई... जैसे - joke सुनाओ">
-<button class="btn" onclick="ask()">भेजो ➤</button>
-
-<div class="card">
-<h2>🖼️ अपनी फोटो देखो</h2>
-<input type="file" id="pic" accept="image/*" onchange="showPic()">
-<p class="small">अपनी कोई भी फोटो चुनो, मैं देखूँगा</p>
-</div>
-
-<div class="card">
-<h2>🎨 Stylish Photo बनाओ</h2>
-<input id="p" placeholder="जैसे - बाइक पर हीरो, काला चश्मा">
-<button class="btn" onclick="makePhoto()">फोटो बनाओ</button><br>
-<img id="myphoto">
-<p class="small">लिखो - हीरो, गैंगस्टर, सुपरहीरो, बाइक वाला, सिंगर</p>
-</div>
-
-<div class="card">
-<h2>🧮 Calculator</h2>
-<input id="calc" placeholder="जैसे - 25+25">
-<button class="btn" onclick="calc()">जवाब</button>
-<p id="calcAns"></p>
-</div>
-
-<div class="card">
-<h2>🎲 Lucky Number</h2>
-<button class="btn" onclick="lucky()">मेरा Lucky Number</button>
-<p id="luckyAns"></p>
-</div>
-
-<p class="small">Made with ❤️ by Madan Bhai</p>
+<p>© 2026 Madan Scanner - Khairagarh</p>
 
 <script>
-function showPic(){
-let f=document.getElementById("pic").files[0];
-let r=new FileReader();
-r.onload=function(e){
-document.getElementById("box").innerHTML+='<p class="me"><img src="'+e.target.result+'"></p><div class="ai"><b>Madan AI:</b> वाह भाई! एकदम हीरो लग रहे हो! 😍🔥</div>';
-};
-r.readAsDataURL(f);
+let scanner;
+function startScan(){
+  scanner = new Html5Qrcode("reader");
+  scanner.start({facingMode:"environment"}, {fps:10, qrbox:250},
+  (text)=>{
+    document.getElementById("result").innerHTML = "✅ Mil Gaya: <b>"+text+"</b><br><a href='"+text+"' target='_blank'>Kholo</a>";
+    scanner.stop();
+  });
 }
-function quick(t){document.getElementById("q").value=t;ask();}
-function ask(){
-let q=document.getElementById("q").value.toLowerCase();
-let box=document.getElementById("box");
-if(!q) return;
-box.innerHTML+='<p class="me"><b>तुम:</b> '+q+'</p>';
-let a="बहुत बढ़िया सवाल है भाई! मैं अभी सीख रहा हूँ, जल्दी और भी स्मार्ट हो जाऊँगा।";
-if(q.includes("नाम")) a="मेरा नाम Madan AI Mega Pro Max है। मुझे मदन भाई ने बनाया है।";
-if(q.includes("कैसे")) a="मैं एकदम मस्त हूँ भाई! तुम बताओ, चाय-नाश्ता हो गया?";
-if(q.includes("कौन")) a="मुझे मदन भाई ने बनाया है, वो मेरे बॉस और मेरे हीरो हैं।";
-if(q.includes("joke")||q.includes("जोक")||q.includes("हंसा")) a="सुनो 😂 - टीचर: होमवर्क क्यों नहीं किया? बच्चा: सर, Madan AI ने हैंग मार दिया!";
-if(q.includes("shayari")||q.includes("शायरी")||q.includes("प्यार")) a="❤️ तेरी याद में दिल बेचैन है, मदन भाई का App सबसे हसीन है!";
-if(q.includes("game")||q.includes("गेम")) a="चलो गेम खेलते हैं भाई! कोई एक नंबर सोचो 1 से 10 तक, मैं बता दूँगा - 7 है ना? 😜";
-if(q.includes("time")||q.includes("टाइम")||q.includes("बजे")) a="अभी टाइम है भाई: "+new Date().toLocaleTimeString();
-if(q.includes("motiv")||q.includes("मोटिव")) a="💪 भाई, हार मत मान! जो आज मेहनत करेगा, कल वही राज करेगा!";
-if(q.includes("गाना")||q.includes("song")) a="🎵 तू है तो मुझे फिर और क्या चाहिए... ले भाई गाना गा दिया!";
-if(q.includes("दोस्त")) a="दोस्त वही जो मुसीबत में काम आए, और मदन भाई का App हमेशा साथ निभाए!";
-if(q.includes("+")||q.includes("-")||q.includes("*")||q.includes("/")){try{a="इसका जवाब है भाई: "+eval(q);}catch(e){}}
-box.innerHTML+='<div class="ai"><b>Madan AI:</b> '+a+'</div>';
-document.getElementById("q").value="";
-box.scrollTop=box.scrollHeight;
-}
-function makePhoto(){
-let p=document.getElementById("p").value;
-if(!p){alert("पहले लिखो तो भाई कैसी फोटो चाहिए");return;}
-document.getElementById("myphoto").src="https://image.pollinations.ai/prompt/"+encodeURIComponent("stylish cinematic hero portrait, "+p);
-}
-function calc(){
-try{document.getElementById("calcAns").innerText="जवाब है भाई: "+eval(document.getElementById("calc").value);}catch(e){document.getElementById("calcAns").innerText="गलत लिखा भाई, फिर से लिखो";}
-}
-function lucky(){
-let n=Math.floor(Math.random()*100)+1;
-document.getElementById("luckyAns").innerText="तेरा Lucky Number है भाई: "+n+" 🔥";
+function stopScan(){ if(scanner) scanner.stop(); }
+function makeQR(){
+  let t = document.getElementById("text").value;
+  if(!t){ alert("Pehle kuch likho bhai!"); return; }
+  QRCode.toCanvas(document.getElementById("myqr"), t, {width:250});
 }
 </script>
 </body>
-Create a highly realistic, glamorous and bold fashion
-portrait using the uploaded reference photo.
-
-IMPORTANT: Preserve the person's real face exactly
-as in the original photo. Do not change facial
-features, eyes, nose, lips, skin tone, hairstyle
-or identity. The face must look like the same real
-person from the reference image.
-
-Create a confident fashion pose with one arm raised
-behind the head, long flowing hair, elegant earrings,
-a small bindi and stylish black designer clothing
-with beautiful sparkling details.
-
-Use a beautiful outdoor garden background with
-bright pink flowers and soft natural sunlight.
-Make the photo look like a professional DSLR
-fashion photoshoot, realistic skin texture,
-sharp face, cinematic lighting and high detail.
-
-Keep the clothing fashionable and tasteful,
-with appropriate coverage. Do not make the person
-look like a different individual.
-
-Vertical portrait, 9:16 aspect ratio,
-photorealistic, high resolution.
-  
 </html>
